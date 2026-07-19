@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CodeAlpha Chatbot</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .chat-container {
+    width: 400px;
+    height: 600px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .chat-header {
+    background: #4a90d9;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .message {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    line-height: 1.4;
+    font-size: 14px;
+  }
+  .user-message {
+    align-self: flex-end;
+    background: #4a90d9;
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+  .bot-message {
+    align-self: flex-start;
+    background: #e4e6eb;
+    color: #050505;
+    border-bottom-left-radius: 4px;
+  }
+  .chat-input {
+    display: flex;
+    border-top: 1px solid #ddd;
+    padding: 10px;
+  }
+  .chat-input input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    outline: none;
+    font-size: 14px;
+  }
+  .chat-input button {
+    margin-left: 8px;
+    padding: 10px 18px;
+    background: #4a90d9;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .chat-input button:hover {
+    background: #3a7bc0;
+  }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">CodeAlpha Chatbot</div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot-message">Hello! How can I help you today?</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+async function sendMessage() {
+  const input = document.getElementById('userInput');
+  const message = input.value.trim();
+  if (!message) return;
+
+  const chatMessages = document.getElementById('chatMessages');
+
+  // Show user message
+  const userDiv = document.createElement('div');
+  userDiv.className = 'message user-message';
+  userDiv.textContent = message;
+  chatMessages.appendChild(userDiv);
+
+  input.value = '';
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  // Send to backend
+  try {
+    const res = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: message })
+    });
+    const data = await res.json();
+
+    const botDiv = document.createElement('div');
+    botDiv.className = 'message bot-message';
+    botDiv.textContent = data.response;
+    chatMessages.appendChild(botDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  } catch (err) {
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'message bot-message';
+    errorDiv.textContent = 'Sorry, something went wrong.';
+    chatMessages.appendChild(errorDiv);
+  }
+}
+</script>
+
+</body>
+</html>
+

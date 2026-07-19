@@ -1,0 +1,40 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning", "Good evening", "Is anyone there?"],
+      "responses": ["Hello! How can I help you today?", "Hi there! What can I do for you?", "Hey! Welcome, how can I assist you?"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you later", "Goodbye", "I have to go", "Talk to you later"],
+      "responses": ["Goodbye! Have a great day.", "See you later! Feel free to come back anytime.", "Bye! Take care."]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["Thanks", "Thank you", "That's helpful", "Appreciate it"],
+      "responses": ["You're welcome!", "Happy to help!", "Anytime!"]
+    },
+    {
+      "tag": "hours",
+      "patterns": ["What are your hours?", "When are you open?", "What time do you open", "Are you open now"],
+      "responses": ["We're open Sunday to Thursday, 9 AM to 6 PM.", "Our support hours are 9 AM - 6 PM, Sunday through Thursday."]
+    },
+    {
+      "tag": "pricing",
+      "patterns": ["How much does it cost?", "What are your prices?", "Pricing information", "Is it free?"],
+      "responses": ["Pricing depends on the plan you choose. Would you like to see our plans?", "We offer flexible pricing tiers — check our pricing page for details."]
+    },
+    {
+      "tag": "contact",
+      "patterns": ["How can I contact support?", "I need help from a human", "Contact information", "Email support"],
+      "responses": ["You can reach our support team at support@example.com.", "Feel free to email us anytime at support@example.com."]
+    },
+    {
+      "tag": "about",
+      "patterns": ["What do you do?", "Tell me about yourself", "What is this?", "Who are you?"],
+      "responses": ["I'm a virtual assistant here to answer your questions quickly and easily!", "I'm an AI-powered chatbot built to help answer common questions."]
+    }
+  ]
+}
+
